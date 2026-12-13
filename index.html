@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#161512">
+  <meta name="theme-color" content="#0b0b0b">
   <title>پیرا | رزرو نوبت آرایشگاه امیران</title>
   <style>@font-face {
   font-family: Vazirmatn;
@@ -14,13 +14,15 @@
 
 :root {
   color-scheme: dark;
-  --ink: #f9f1e4;
-  --muted: #bdb2a2;
-  --background: #161512;
-  --surface: #211e19;
-  --line: #4b4032;
-  --gold: #e5c38f;
-  --on-gold: #21180f;
+  --ink: #faf5e9;
+  --muted: #c0b7a7;
+  --background: #0b0b0b;
+  --surface: #151515;
+  --raised: #1c1b18;
+  --line: #4c402b;
+  --gold: #dfb769;
+  --gold-light: #f5d998;
+  --on-gold: #191208;
   --radius: 1.15rem;
 }
 
@@ -38,26 +40,26 @@ button:disabled { cursor: default; }
 .skip { position: absolute; z-index: 2; inset-inline-start: 1rem; inset-block-start: 1rem; padding: .65rem 1rem; background: var(--surface); transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
-.site-header { border-block-end: 1px solid #302a22; }
+.site-header { border-block-end: 1px solid var(--line); background: #080808; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.4rem; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: 1.65rem; line-height: 1; }
-.brand-mark { display: grid; place-items: center; inline-size: 2.15rem; block-size: 2.15rem; border: 1px solid #826643; border-radius: .6rem; color: var(--gold); font: 1.2rem/1 Arial, sans-serif; }
+.brand-mark { display: grid; place-items: center; inline-size: 2.15rem; block-size: 2.15rem; border: 1px solid #8d7243; border-radius: .6rem; color: var(--gold-light); font: 1.2rem/1 Arial, sans-serif; }
 .wordmark { border-inline-start: 1px solid var(--line); padding-inline-start: .6rem; color: var(--muted); font: 1rem/1 Georgia, serif; }
 .site-nav { display: flex; align-items: center; gap: clamp(.65rem, 2.7vw, 2rem); }
 .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); font-size: .92rem; font-weight: 650; }
 .site-nav a:is(:hover, .header-link) { color: var(--gold); }
 
-.hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(23rem, 43vw, 31rem); margin-block: 1.35rem 1.6rem; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: #211a16; }
+.hero { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(23rem, 43vw, 31rem); margin-block: 1.35rem 1.6rem; overflow: hidden; border: 1px solid #79623a; border-radius: var(--radius); background: #0b0b0b; }
 .hero-image { position: absolute; z-index: -2; inset: 0 auto 0 0; width: 78%; height: 100%; object-fit: cover; object-position: center 48%; }
-.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(270deg, #251b16 1%, #251b16 21%, #251b16ef 32%, #251b1680 48%, #21151014 73%); }
+.hero::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(270deg, #0b0b0b 2%, #0b0b0b 20%, #0b0b0be8 32%, #0b0b0b70 49%, #0b0b0b00 74%); }
 .hero-copy { padding: clamp(2rem, 6vw, 5rem); }
 .shop-name { display: flex; align-items: center; gap: .65rem; color: var(--gold); font-size: .95rem; font-weight: 650; }
 .shop-name::before { content: ""; display: block; width: 1.8rem; height: 1px; background: currentColor; }
-.hero h1 { margin-block: .75rem .6rem; font-size: clamp(4rem, 8vw, 7.25rem); font-weight: 850; line-height: 1.05; }
-.hero-service { color: #e0d0be; font-size: 1.05rem; }
+.hero h1 { margin-block: .75rem .6rem; color: var(--gold-light); font-size: clamp(4rem, 8vw, 7.25rem); font-weight: 850; line-height: 1.05; }
+.hero-service { color: var(--ink); font-size: 1.05rem; }
 
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .55rem 1.2rem; border: 1px solid transparent; border-radius: .65rem; background: var(--gold); color: var(--on-gold); font-weight: 750; }
-.button:hover:not(:disabled) { background: #f1d5a8; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .55rem 1.2rem; border: 1px solid #cba355; border-radius: .65rem; background: linear-gradient(140deg, var(--gold-light), #cea552); color: var(--on-gold); font-weight: 750; }
+.button:hover:not(:disabled) { background: var(--gold-light); }
 .hero-button { margin-block-start: 1.3rem; }
 
 .section-anchor { scroll-margin-block-start: 1rem; }
@@ -75,21 +77,21 @@ button:disabled { cursor: default; }
 .date-grid, .time-grid { display: grid; gap: .45rem; }
 .date-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .time-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-:is(.date-grid, .time-grid) button { min-width: 0; min-height: 2.8rem; border: 1px solid var(--line); border-radius: .6rem; background: #2a251e; color: var(--ink); font-size: .95rem; }
+:is(.date-grid, .time-grid) button { min-width: 0; min-height: 2.8rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--raised); color: var(--ink); font-size: .95rem; }
 .date-grid button { display: grid; gap: .05rem; justify-items: center; align-content: center; min-height: 3.85rem; padding: .1rem; }
 .date-grid button span { font-size: .875rem; line-height: 1.3; }
 .weekday-compact { display: none; }
 .date-grid button strong { font-size: 1.16rem; line-height: 1.35; }
 :is(.date-grid, .time-grid) button:not(:disabled):hover { border-color: var(--gold); }
-:is(.date-grid, .time-grid) button[aria-pressed="true"] { border-color: var(--gold); background: #433322; color: #ffddb0; }
-.date-grid button:disabled { background: transparent; color: #9d8e7d; }
+:is(.date-grid, .time-grid) button[aria-pressed="true"] { border-color: var(--gold); background: #322815; color: var(--gold-light); }
+.date-grid button:disabled { background: transparent; color: #938878; }
 .time-heading { margin-block-start: 1.15rem; }
 .selection { min-height: 1.55rem; margin-block: .8rem .55rem; color: var(--gold); font-size: .9rem; }
 .submit { width: 100%; }
-.submit:disabled { border-color: var(--line); background: #332c23; color: #aa9f91; }
+.submit:disabled { border-color: var(--line); background: var(--raised); color: var(--muted); }
 
 .visit { align-self: start; padding: clamp(1.25rem, 3.25vw, 2.3rem); }
-.portrait { display: block; width: 5.15rem; height: 5.15rem; object-fit: cover; border: 1px solid #a6865d; border-radius: 50%; padding: .18rem; margin-block-end: .85rem; }
+.portrait { display: block; width: 5.15rem; height: 5.15rem; object-fit: cover; border: 1px solid var(--gold); border-radius: 50%; padding: .18rem; margin-block-end: .85rem; }
 .visit h2 { font-size: 1.45rem; }
 .visit p { color: var(--muted); }
 .specialties { margin-block-start: 1.15rem; padding-block-start: .9rem; border-block-start: 1px solid var(--line); }
@@ -114,7 +116,8 @@ button:disabled { cursor: default; }
 .about img { width: 100%; height: 100%; max-height: 28rem; object-fit: cover; }
 .about-copy { align-self: center; padding: clamp(1.4rem, 5vw, 4.5rem); }
 .about p { max-width: 44ch; margin-block-start: .8rem; }
-.about-button { margin-block-start: 1.2rem; }
+.about-button { margin-block-start: 1.2rem; border-color: var(--gold); background: transparent; color: var(--gold-light); }
+.about-button:hover:not(:disabled) { background: #322815; }
 
 .footer { display: flex; flex-wrap: wrap; gap: .35rem 1rem; align-items: center; padding-block: 1.25rem 1.8rem; color: var(--muted); font-size: .85rem; }
 .footer strong { color: var(--gold); font-size: 1rem; }
@@ -126,7 +129,7 @@ button:disabled { cursor: default; }
   .wordmark { display: none; }
   .hero { align-items: flex-end; min-height: clamp(23rem, 105vw, 28rem); margin-block: .75rem .9rem; }
   .hero-image { width: 100%; object-position: center 38%; }
-  .hero::after { background: linear-gradient(0deg, #211710 0%, #211710ef 21%, #211710a8 45%, #21171022 75%, #21171000 90%); }
+  .hero::after { background: linear-gradient(0deg, #0b0b0b 0%, #0b0b0bef 21%, #0b0b0bab 45%, #0b0b0b20 75%, #0b0b0b00 90%); }
   .hero-copy { padding: 1.25rem; }
   .hero h1 { margin-block: .45rem .35rem; font-size: clamp(4rem, 14vw, 5.5rem); }
   .hero-button { margin-block-start: .85rem; }
